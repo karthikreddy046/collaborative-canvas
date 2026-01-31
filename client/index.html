@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <h2>🎨 Collaborative Canvas</h2>
+
+    <div class="tools">
+      <button id="brushBtn" class="active-tool">Brush</button>
+      <button id="eraserBtn">Eraser</button>
+
+      <input id="colorPicker" type="color" value="#000000" />
+
+      <input id="widthPicker" type="range" min="1" max="30" value="5" />
+      <span id="widthValue">5</span>
+
+      <button id="undoBtn">Undo</button>
+      <button id="redoBtn">Redo</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+
+    <div id="onlineUsers">Online: 0</div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="container">
+    <!-- Canvas Area -->
+    <section class="canvasWrap">
+      <canvas id="mainCanvas"></canvas>
+      <canvas id="liveCanvas"></canvas>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>👥 Online Users</h3>
+      <div id="usersList"></div>
+    </aside>
+  </main>
+
+  <!-- Socket.IO -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- App -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
